@@ -69,3 +69,38 @@ variable "swap_usage_threshold" {
 
   # 256 Megabyte in Byte
 }
+
+variable "burst_balance_too_low-alarm" {
+  description = "Enable Alaarm to metric: burst_balance_too_low "
+  default     = "true"
+}
+
+variable "cpu_utilization_too_high-alarm" {
+  description = "Enable Alaarm to metric: cpu_utilization_too_high"
+  default     = "true"
+}
+
+variable "cpu_credit_balance_too_low-alarm" {
+  description = "Enable Alaarm to metric: cpu_credit_balance_too_low"
+  default     = "true"
+}
+
+variable "disk_queue_depth_too_high-alarm" {
+  description = "Enable Alaarm to metric: disk_queue_depth_too_high"
+  default     = "true"
+}
+
+variable "freeable_memory_too_low-alarm" {
+  description = "Enable Alaarm to metric: freeable_memory_too_low"
+  default     = "true"
+}
+
+variable "free_storage_space_too_low-alarm" {
+  description = "Enable Alaarm to metric: free_storage_space_too_low"
+  default     = "true"
+}
+
+variable "swap_usage_too_high-alarm" {
+  description = "Enable Alaarm to metric: swap_usage_too_high"
+  default     = "true"
+}

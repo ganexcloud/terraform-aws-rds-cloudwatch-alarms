@@ -15,6 +15,7 @@ locals {
 }
 
 resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
+  count               = var.burst_balance_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - burst_balance_too_low"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "1"
@@ -33,6 +34,7 @@ resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
+  count               = var.cpu_utilization_too_high-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - cpu_utilization_too_high"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
@@ -51,6 +53,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
+  count               = var.cpu_credit_balance_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - cpu_credit_balance_too_low"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "1"
@@ -69,6 +72,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_too_high" {
+  count               = var.disk_queue_depth_too_high-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - disk_queue_depth_too_high"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
@@ -87,6 +91,7 @@ resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_too_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "freeable_memory_too_low" {
+  count               = var.freeable_memory_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - freeable_memory_too_low"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "1"
@@ -105,6 +110,7 @@ resource "aws_cloudwatch_metric_alarm" "freeable_memory_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "free_storage_space_too_low" {
+  count               = var.free_storage_space_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - free_storage_space_threshold"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "1"
@@ -123,6 +129,7 @@ resource "aws_cloudwatch_metric_alarm" "free_storage_space_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "swap_usage_too_high" {
+  count               = var.swap_usage_too_high-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - swap_usage_too_high"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
