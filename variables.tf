@@ -75,9 +75,39 @@ variable "burst_balance_too_low-alarm" {
   default     = "true"
 }
 
+variable "burst_balance_too_low-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "LessThanThreshold"
+}
+
+variable "burst_balance_too_low-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "burst_balance_too_low-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
+}
+
 variable "cpu_utilization_too_high-alarm" {
   description = "Enable Alaarm to metric: cpu_utilization_too_high"
   default     = "true"
+}
+
+variable "cpu_utilization_too_high-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "GreaterThanThreshold"
+}
+
+variable "cpu_utilization_too_high-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "cpu_utilization_too_high-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
 }
 
 variable "cpu_credit_balance_too_low-alarm" {
@@ -85,9 +115,39 @@ variable "cpu_credit_balance_too_low-alarm" {
   default     = "true"
 }
 
+variable "cpu_credit_balance_too_low-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "LessThanThreshold"
+}
+
+variable "cpu_credit_balance_too_low-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "cpu_credit_balance_too_low-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
+}
+
 variable "disk_queue_depth_too_high-alarm" {
   description = "Enable Alaarm to metric: disk_queue_depth_too_high"
   default     = "true"
+}
+
+variable "disk_queue_depth_too_high-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "GreaterThanThreshold"
+}
+
+variable "disk_queue_depth_too_high-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "disk_queue_depth_too_high-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
 }
 
 variable "freeable_memory_too_low-alarm" {
@@ -95,12 +155,57 @@ variable "freeable_memory_too_low-alarm" {
   default     = "true"
 }
 
+variable "freeable_memory_too_low-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "LessThanThreshold"
+}
+
+variable "freeable_memory_too_low-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "freeable_memory_too_low-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
+}
+
 variable "free_storage_space_too_low-alarm" {
   description = "Enable Alaarm to metric: free_storage_space_too_low"
   default     = "true"
 }
 
+variable "free_storage_space_too_low-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "LessThanThreshold"
+}
+
+variable "free_storage_space_too_low-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "free_storage_space_too_low-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
+}
+
 variable "swap_usage_too_high-alarm" {
   description = "Enable Alaarm to metric: swap_usage_too_high"
   default     = "true"
+}
+
+variable "swap_usage_too_high-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "GreaterThanThreshold"
+}
+
+variable "swap_usage_too_high-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "swap_usage_too_high-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
 }

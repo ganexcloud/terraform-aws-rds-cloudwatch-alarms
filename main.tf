@@ -17,11 +17,11 @@ locals {
 resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
   count               = var.burst_balance_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - burst_balance_too_low"
-  comparison_operator = "LessThanThreshold"
-  evaluation_periods  = "1"
+  comparison_operator = var.burst_balance_too_low-comparison_operator
+  evaluation_periods  = var.burst_balance_too_low-datapoint
   metric_name         = "BurstBalance"
   namespace           = "AWS/RDS"
-  period              = "600"
+  period              = var.burst_balance_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["BurstBalanceThreshold"]
   alarm_description   = "Average database storage burst balance over last 10 minutes too low, expect a significant performance drop soon"
@@ -36,11 +36,11 @@ resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
 resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
   count               = var.cpu_utilization_too_high-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - cpu_utilization_too_high"
-  comparison_operator = "GreaterThanThreshold"
-  evaluation_periods  = "1"
+  comparison_operator = var.cpu_utilization_too_high-comparison_operator
+  evaluation_periods  = var.cpu_utilization_too_high-datapoint
   metric_name         = "CPUUtilization"
   namespace           = "AWS/RDS"
-  period              = "600"
+  period              = var.cpu_utilization_too_high-period
   statistic           = "Average"
   threshold           = local.thresholds["CPUUtilizationThreshold"]
   alarm_description   = "Average database CPU utilization over last 10 minutes too high"
@@ -55,11 +55,11 @@ resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
 resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
   count               = var.cpu_credit_balance_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - cpu_credit_balance_too_low"
-  comparison_operator = "LessThanThreshold"
-  evaluation_periods  = "1"
+  comparison_operator = var.cpu_credit_balance_too_low-comparison_operator
+  evaluation_periods  = var.cpu_credit_balance_too_low-datapoint
   metric_name         = "CPUCreditBalance"
   namespace           = "AWS/RDS"
-  period              = "600"
+  period              = var.cpu_credit_balance_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["CPUCreditBalanceThreshold"]
   alarm_description   = "Average database CPU credit balance over last 10 minutes too low, expect a significant performance drop soon"
@@ -74,11 +74,11 @@ resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
 resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_too_high" {
   count               = var.disk_queue_depth_too_high-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - disk_queue_depth_too_high"
-  comparison_operator = "GreaterThanThreshold"
-  evaluation_periods  = "1"
+  comparison_operator = var.disk_queue_depth_too_high-comparison_operator
+  evaluation_periods  = var.disk_queue_depth_too_high-datapoint
   metric_name         = "DiskQueueDepth"
   namespace           = "AWS/RDS"
-  period              = "600"
+  period              = var.disk_queue_depth_too_high-period
   statistic           = "Average"
   threshold           = local.thresholds["DiskQueueDepthThreshold"]
   alarm_description   = "Average database disk queue depth over last 10 minutes too high, performance may suffer"
@@ -93,11 +93,11 @@ resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_too_high" {
 resource "aws_cloudwatch_metric_alarm" "freeable_memory_too_low" {
   count               = var.freeable_memory_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - freeable_memory_too_low"
-  comparison_operator = "LessThanThreshold"
-  evaluation_periods  = "1"
+  comparison_operator = var.freeable_memory_too_low-comparison_operator
+  evaluation_periods  = var.freeable_memory_too_low-datapoint
   metric_name         = "FreeableMemory"
   namespace           = "AWS/RDS"
-  period              = "600"
+  period              = var.freeable_memory_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["FreeableMemoryThreshold"]
   alarm_description   = "Average database freeable memory over last 10 minutes too low, performance may suffer"
@@ -112,11 +112,11 @@ resource "aws_cloudwatch_metric_alarm" "freeable_memory_too_low" {
 resource "aws_cloudwatch_metric_alarm" "free_storage_space_too_low" {
   count               = var.free_storage_space_too_low-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - free_storage_space_threshold"
-  comparison_operator = "LessThanThreshold"
-  evaluation_periods  = "1"
+  comparison_operator = var.free_storage_space_too_low-comparison_operator
+  evaluation_periods  = var.free_storage_space_too_low-datapoint
   metric_name         = "FreeStorageSpace"
   namespace           = "AWS/RDS"
-  period              = "600"
+  period              = var.free_storage_space_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["FreeStorageSpaceThreshold"]
   alarm_description   = "Average database free storage space over last 10 minutes too low"
@@ -131,11 +131,11 @@ resource "aws_cloudwatch_metric_alarm" "free_storage_space_too_low" {
 resource "aws_cloudwatch_metric_alarm" "swap_usage_too_high" {
   count               = var.swap_usage_too_high-alarm == "true" ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] ${var.alarm_name_app} - RDS - ${var.db_instance_id} - swap_usage_too_high"
-  comparison_operator = "GreaterThanThreshold"
-  evaluation_periods  = "1"
+  comparison_operator = var.swap_usage_too_high-comparison_operator
+  evaluation_periods  = var.swap_usage_too_high-datapoint
   metric_name         = "SwapUsage"
   namespace           = "AWS/RDS"
-  period              = "600"
+  period              = var.swap_usage_too_high-period
   statistic           = "Average"
   threshold           = local.thresholds["SwapUsageThreshold"]
   alarm_description   = "Average database swap usage over last 10 minutes too high, performance may suffer"
