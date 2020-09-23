@@ -11,12 +11,6 @@ variable "alarm_name_prefix" {
   default     = ""
 }
 
-variable "alarm_name_app" {
-  description = "Alarm name postfix"
-  type        = string
-  default     = ""
-}
-
 variable "db_instance_id" {
   description = "The instance ID of the RDS database instance that you want to monitor."
   type        = string
