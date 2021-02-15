@@ -43,7 +43,7 @@ variable "disk_queue_depth_threshold" {
 variable "freeable_memory_threshold" {
   description = "The minimum amount of available random access memory in Byte."
   type        = string
-  default     = 1600000000
+  default     = 160000000
 
   # 160 Megabyte in Byte
 }
