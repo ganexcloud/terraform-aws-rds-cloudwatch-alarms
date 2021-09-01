@@ -11,6 +11,7 @@ locals {
     FreeableMemoryThreshold   = max(var.freeable_memory_threshold, 0)
     FreeStorageSpaceThreshold = max(var.free_storage_space_threshold, 0)
     SwapUsageThreshold        = max(var.swap_usage_threshold, 0)
+    DBConnectionsThreshold    = max(var.db_connections_threshold, 0)
   }
 }
 
@@ -139,6 +140,25 @@ resource "aws_cloudwatch_metric_alarm" "swap_usage_too_high" {
   statistic           = "Average"
   threshold           = local.thresholds["SwapUsageThreshold"]
   alarm_description   = "Average database swap usage over last 10 minutes too high, performance may suffer"
+  alarm_actions       = var.sns_topic_arn
+  ok_actions          = var.sns_topic_arn
+
+  dimensions = {
+    DBInstanceIdentifier = var.db_instance_id
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "db_connections_too_high" {
+  count               = var.db_connections_too_high-alarm == "true" ? 1 : 0
+  alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-db-connections-too-high"
+  comparison_operator = var.db_connections_too_high-comparison_operator
+  evaluation_periods  = var.db_connections_too_high-datapoint
+  metric_name         = "DatabaseConnections"
+  namespace           = "AWS/RDS"
+  period              = var.db_connections_too_high-period
+  statistic           = "Average"
+  threshold           = local.thresholds["DBConnectionsThreshold"]
+  alarm_description   = "Average database connections over last 10 minutes too high, performance may suffer"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
 
