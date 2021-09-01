@@ -64,8 +64,16 @@ variable "swap_usage_threshold" {
   # 256 Megabyte in Byte
 }
 
+variable "db_connections_threshold" {
+  description = "The number maximum of connections on the DB instance."
+  type        = string
+  default     = null
+
+  #Connections
+}
+
 variable "burst_balance_too_low-alarm" {
-  description = "Enable Alaarm to metric: burst_balance_too_low "
+  description = "Enable Alarm to metric: burst_balance_too_low "
   default     = "true"
 }
 
@@ -85,7 +93,7 @@ variable "burst_balance_too_low-period" {
 }
 
 variable "cpu_utilization_too_high-alarm" {
-  description = "Enable Alaarm to metric: cpu_utilization_too_high"
+  description = "Enable Alarm to metric: cpu_utilization_too_high"
   default     = "true"
 }
 
@@ -105,7 +113,7 @@ variable "cpu_utilization_too_high-period" {
 }
 
 variable "cpu_credit_balance_too_low-alarm" {
-  description = "Enable Alaarm to metric: cpu_credit_balance_too_low"
+  description = "Enable Alarm to metric: cpu_credit_balance_too_low"
   default     = "true"
 }
 
@@ -125,7 +133,7 @@ variable "cpu_credit_balance_too_low-period" {
 }
 
 variable "disk_queue_depth_too_high-alarm" {
-  description = "Enable Alaarm to metric: disk_queue_depth_too_high"
+  description = "Enable Alarm to metric: disk_queue_depth_too_high"
   default     = "true"
 }
 
@@ -145,7 +153,7 @@ variable "disk_queue_depth_too_high-period" {
 }
 
 variable "freeable_memory_too_low-alarm" {
-  description = "Enable Alaarm to metric: freeable_memory_too_low"
+  description = "Enable Alarm to metric: freeable_memory_too_low"
   default     = "true"
 }
 
@@ -165,7 +173,7 @@ variable "freeable_memory_too_low-period" {
 }
 
 variable "free_storage_space_too_low-alarm" {
-  description = "Enable Alaarm to metric: free_storage_space_too_low"
+  description = "Enable Alarm to metric: free_storage_space_too_low"
   default     = "true"
 }
 
@@ -185,7 +193,7 @@ variable "free_storage_space_too_low-period" {
 }
 
 variable "swap_usage_too_high-alarm" {
-  description = "Enable Alaarm to metric: swap_usage_too_high"
+  description = "Enable Alarm to metric: swap_usage_too_high"
   default     = "true"
 }
 
@@ -200,6 +208,25 @@ variable "swap_usage_too_high-datapoint" {
 }
 
 variable "swap_usage_too_high-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
+}
+
+variable "db_connections_too_high-alarm" {
+  description = "Enable Alarm to metric: db_connections_too_high"
+  default     = "false"
+}
+variable "db_connections_too_high-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "GreaterThanThreshold"
+}
+
+variable "db_connections_too_high-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "db_connections_too_high-period" {
   description = "Period check to alarm (in seconds)"
   default     = "600"
 }
