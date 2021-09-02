@@ -67,9 +67,9 @@ variable "swap_usage_threshold" {
 variable "db_connections_threshold" {
   description = "The number maximum of connections on the DB instance."
   type        = string
-  default     = null
+  default     = 200
 
-  #Connections
+  #200 Connections
 }
 
 variable "burst_balance_too_low-alarm" {
