@@ -168,6 +168,7 @@ resource "aws_cloudwatch_metric_alarm" "db_connections_too_high" {
   alarm_description   = "Average database connections over last 10 minutes too high, performance may suffer"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
+  tags                = var.tags
 
   dimensions = {
     DBInstanceIdentifier = var.db_instance_id
