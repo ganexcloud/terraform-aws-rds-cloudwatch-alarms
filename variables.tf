@@ -92,6 +92,12 @@ variable "burst_balance_too_low-period" {
   default     = "600"
 }
 
+variable "burst_balance_too_low-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
+  type        = string
+}
+
 variable "cpu_utilization_too_high-alarm" {
   description = "Enable Alarm to metric: cpu_utilization_too_high"
   default     = "true"
@@ -110,6 +116,12 @@ variable "cpu_utilization_too_high-datapoint" {
 variable "cpu_utilization_too_high-period" {
   description = "Period check to alarm (in seconds)"
   default     = "600"
+}
+
+variable "cpu_utilization_too_high-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
+  type        = string
 }
 
 variable "cpu_credit_balance_too_low-alarm" {
@@ -132,6 +144,12 @@ variable "cpu_credit_balance_too_low-period" {
   default     = "600"
 }
 
+variable "cpu_credit_balance_too_low-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
+  type        = string
+}
+
 variable "disk_queue_depth_too_high-alarm" {
   description = "Enable Alarm to metric: disk_queue_depth_too_high"
   default     = "true"
@@ -150,6 +168,12 @@ variable "disk_queue_depth_too_high-datapoint" {
 variable "disk_queue_depth_too_high-period" {
   description = "Period check to alarm (in seconds)"
   default     = "600"
+}
+
+variable "disk_queue_depth_too_high-priority" {
+  description = "Priority of alarm"
+  default     = "P4"
+  type        = string
 }
 
 variable "freeable_memory_too_low-alarm" {
@@ -172,6 +196,12 @@ variable "freeable_memory_too_low-period" {
   default     = "600"
 }
 
+variable "freeable_memory_too_low-priority" {
+  description = "Priority of alarm"
+  default     = "P4"
+  type        = string
+}
+
 variable "free_storage_space_too_low-alarm" {
   description = "Enable Alarm to metric: free_storage_space_too_low"
   default     = "true"
@@ -190,6 +220,12 @@ variable "free_storage_space_too_low-datapoint" {
 variable "free_storage_space_too_low-period" {
   description = "Period check to alarm (in seconds)"
   default     = "600"
+}
+
+variable "free_storage_space_too_low-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
+  type        = string
 }
 
 variable "swap_usage_too_high-alarm" {
@@ -212,6 +248,12 @@ variable "swap_usage_too_high-period" {
   default     = "600"
 }
 
+variable "swap_usage_too_high-priority" {
+  description = "Priority of alarm"
+  default     = "P4"
+  type        = string
+}
+
 variable "db_connections_too_high-alarm" {
   description = "Enable Alarm to metric: db_connections_too_high"
   default     = "false"
@@ -229,6 +271,12 @@ variable "db_connections_too_high-datapoint" {
 variable "db_connections_too_high-period" {
   description = "Period check to alarm (in seconds)"
   default     = "600"
+}
+
+variable "db_connections_too_high-priority" {
+  description = "Priority of alarm"
+  default     = "P4"
+  type        = string
 }
 
 variable "tags" {

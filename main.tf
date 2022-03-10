@@ -25,7 +25,7 @@ resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
   period              = var.burst_balance_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["BurstBalanceThreshold"]
-  alarm_description   = "Average database storage burst balance over last 10 minutes too low, expect a significant performance drop soon"
+  alarm_description   = "Average database storage burst balance over last ${var.burst_balance_too_low-period} minutes too low, expect a significant performance drop soon. (${var.burst_balance_too_low-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -45,7 +45,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
   period              = var.cpu_utilization_too_high-period
   statistic           = "Average"
   threshold           = local.thresholds["CPUUtilizationThreshold"]
-  alarm_description   = "Average database CPU utilization over last 10 minutes too high"
+  alarm_description   = "Average database CPU utilization over last ${var.cpu_utilization_too_high-period} minutes too high. (${var.cpu_utilization_too_high-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -65,7 +65,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
   period              = var.cpu_credit_balance_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["CPUCreditBalanceThreshold"]
-  alarm_description   = "Average database CPU credit balance over last 10 minutes too low, expect a significant performance drop soon"
+  alarm_description   = "Average database CPU credit balance over last ${var.cpu_credit_balance_too_low-period} minutes too low, expect a significant performance drop soon. (${var.cpu_credit_balance_too_low-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -85,7 +85,7 @@ resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_too_high" {
   period              = var.disk_queue_depth_too_high-period
   statistic           = "Average"
   threshold           = local.thresholds["DiskQueueDepthThreshold"]
-  alarm_description   = "Average database disk queue depth over last 10 minutes too high, performance may suffer"
+  alarm_description   = "Average database disk queue depth over last ${var.disk_queue_depth_too_high-period} minutes too high, performance may suffer. (${var.disk_queue_depth_too_high-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -105,7 +105,7 @@ resource "aws_cloudwatch_metric_alarm" "freeable_memory_too_low" {
   period              = var.freeable_memory_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["FreeableMemoryThreshold"]
-  alarm_description   = "Average database freeable memory over last 10 minutes too low, performance may suffer"
+  alarm_description   = "Average database freeable memory over last ${var.freeable_memory_too_low-period} minutes too low, performance may suffer. (${var.freeable_memory_too_low-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -125,7 +125,7 @@ resource "aws_cloudwatch_metric_alarm" "free_storage_space_too_low" {
   period              = var.free_storage_space_too_low-period
   statistic           = "Average"
   threshold           = local.thresholds["FreeStorageSpaceThreshold"]
-  alarm_description   = "Average database free storage space over last 10 minutes too low"
+  alarm_description   = "Average database free storage space over last ${var.free_storage_space_too_low-period} minutes too low. (${var.free_storage_space_too_low-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -145,7 +145,7 @@ resource "aws_cloudwatch_metric_alarm" "swap_usage_too_high" {
   period              = var.swap_usage_too_high-period
   statistic           = "Average"
   threshold           = local.thresholds["SwapUsageThreshold"]
-  alarm_description   = "Average database swap usage over last 10 minutes too high, performance may suffer"
+  alarm_description   = "Average database swap usage over last ${var.swap_usage_too_high-period} minutes too high, performance may suffer. (${var.swap_usage_too_high-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
@@ -165,7 +165,7 @@ resource "aws_cloudwatch_metric_alarm" "db_connections_too_high" {
   period              = var.db_connections_too_high-period
   statistic           = "Average"
   threshold           = local.thresholds["DBConnectionsThreshold"]
-  alarm_description   = "Average database connections over last 10 minutes too high, performance may suffer"
+  alarm_description   = "Average database connections over last ${var.db_connections_too_high-period} minutes too high, performance may suffer. (${var.db_connections_too_high-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
