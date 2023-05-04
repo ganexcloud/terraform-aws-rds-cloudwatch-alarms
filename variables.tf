@@ -43,38 +43,37 @@ variable "disk_queue_depth_threshold" {
 variable "freeable_memory_threshold" {
   description = "The minimum amount of available random access memory in Byte."
   type        = string
-  default     = 160000000
-
-  # 160 Megabyte in Byte
+  default     = 160000000 # 160 Megabyte in Byte
 }
 
 variable "free_storage_space_threshold" {
   description = "The minimum amount of available storage space in Byte."
   type        = string
-  default     = 2000000000
-
-  # 2 Gigabyte in Byte
+  default     = 2000000000 # 2 Gigabyte in Byte
 }
 
 variable "swap_usage_threshold" {
   description = "The maximum amount of swap space used on the DB instance in Byte."
   type        = string
-  default     = 512000000
-
-  # 256 Megabyte in Byte
+  default     = 512000000 # 256 Megabyte in Byte
 }
 
 variable "db_connections_threshold" {
   description = "The number maximum of connections on the DB instance."
   type        = string
   default     = 200
+}
 
-  #200 Connections
+variable "replica_lag_threshold" {
+  description = "The value against which the ReplicaLag metric is compared, in seconds."
+  type        = string
+  default     = 1200
 }
 
 variable "burst_balance_too_low-alarm" {
   description = "Enable Alarm to metric: burst_balance_too_low "
-  default     = "true"
+  default     = true
+  type        = bool
 }
 
 variable "burst_balance_too_low-comparison_operator" {
@@ -100,7 +99,8 @@ variable "burst_balance_too_low-priority" {
 
 variable "cpu_utilization_too_high-alarm" {
   description = "Enable Alarm to metric: cpu_utilization_too_high"
-  default     = "true"
+  default     = true
+  type        = bool
 }
 
 variable "cpu_utilization_too_high-comparison_operator" {
@@ -126,7 +126,8 @@ variable "cpu_utilization_too_high-priority" {
 
 variable "cpu_credit_balance_too_low-alarm" {
   description = "Enable Alarm to metric: cpu_credit_balance_too_low"
-  default     = "true"
+  default     = true
+  type        = bool
 }
 
 variable "cpu_credit_balance_too_low-comparison_operator" {
@@ -152,7 +153,8 @@ variable "cpu_credit_balance_too_low-priority" {
 
 variable "disk_queue_depth_too_high-alarm" {
   description = "Enable Alarm to metric: disk_queue_depth_too_high"
-  default     = "true"
+  default     = true
+  type        = bool
 }
 
 variable "disk_queue_depth_too_high-comparison_operator" {
@@ -178,7 +180,8 @@ variable "disk_queue_depth_too_high-priority" {
 
 variable "freeable_memory_too_low-alarm" {
   description = "Enable Alarm to metric: freeable_memory_too_low"
-  default     = "true"
+  default     = true
+  type        = bool
 }
 
 variable "freeable_memory_too_low-comparison_operator" {
@@ -204,7 +207,8 @@ variable "freeable_memory_too_low-priority" {
 
 variable "free_storage_space_too_low-alarm" {
   description = "Enable Alarm to metric: free_storage_space_too_low"
-  default     = "true"
+  default     = true
+  type        = bool
 }
 
 variable "free_storage_space_too_low-comparison_operator" {
@@ -230,7 +234,8 @@ variable "free_storage_space_too_low-priority" {
 
 variable "swap_usage_too_high-alarm" {
   description = "Enable Alarm to metric: swap_usage_too_high"
-  default     = "true"
+  default     = true
+  type        = bool
 }
 
 variable "swap_usage_too_high-comparison_operator" {
@@ -258,6 +263,7 @@ variable "db_connections_too_high-alarm" {
   description = "Enable Alarm to metric: db_connections_too_high"
   default     = "false"
 }
+
 variable "db_connections_too_high-comparison_operator" {
   description = "Comparison_operator to alarm"
   default     = "GreaterThanThreshold"
@@ -276,6 +282,32 @@ variable "db_connections_too_high-period" {
 variable "db_connections_too_high-priority" {
   description = "Priority of alarm"
   default     = "P4"
+  type        = string
+}
+
+variable "replica_lag_too_high-alarm" {
+  description = "Enable Alarm to metric: replica_lag_too_high"
+  default     = "false"
+}
+
+variable "replica_lag_too_high-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "GreaterThanThreshold"
+}
+
+variable "replica_lag_too_high-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "replica_lag_too_high-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "60"
+}
+
+variable "replica_lag_too_high-priority" {
+  description = "Priority of alarm"
+  default     = "P2"
   type        = string
 }
 

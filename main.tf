@@ -2,7 +2,6 @@ data "aws_iam_account_alias" "current" {}
 
 locals {
   alarm_name_prefix = title(var.alarm_name_prefix == "" ? data.aws_iam_account_alias.current.account_alias : var.alarm_name_prefix)
-
   thresholds = {
     BurstBalanceThreshold     = min(max(var.burst_balance_threshold, 0), 100)
     CPUUtilizationThreshold   = min(max(var.cpu_utilization_threshold, 0), 100)
@@ -12,11 +11,12 @@ locals {
     FreeStorageSpaceThreshold = max(var.free_storage_space_threshold, 0)
     SwapUsageThreshold        = max(var.swap_usage_threshold, 0)
     DBConnectionsThreshold    = max(var.db_connections_threshold, 0)
+    ReplicaLagThreshold       = max(var.replica_lag_threshold, 0)
   }
 }
 
 resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
-  count               = var.burst_balance_too_low-alarm == "true" ? 1 : 0
+  count               = var.burst_balance_too_low-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-burst-balance-too-low"
   comparison_operator = var.burst_balance_too_low-comparison_operator
   evaluation_periods  = var.burst_balance_too_low-datapoint
@@ -36,7 +36,7 @@ resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
-  count               = var.cpu_utilization_too_high-alarm == "true" ? 1 : 0
+  count               = var.cpu_utilization_too_high-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-cpu-utilization-too-high"
   comparison_operator = var.cpu_utilization_too_high-comparison_operator
   evaluation_periods  = var.cpu_utilization_too_high-datapoint
@@ -56,7 +56,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
-  count               = var.cpu_credit_balance_too_low-alarm == "true" ? 1 : 0
+  count               = var.cpu_credit_balance_too_low-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-cpu-credit-balance-too-low"
   comparison_operator = var.cpu_credit_balance_too_low-comparison_operator
   evaluation_periods  = var.cpu_credit_balance_too_low-datapoint
@@ -76,7 +76,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_too_high" {
-  count               = var.disk_queue_depth_too_high-alarm == "true" ? 1 : 0
+  count               = var.disk_queue_depth_too_high-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-disk-queue-depth-too-high"
   comparison_operator = var.disk_queue_depth_too_high-comparison_operator
   evaluation_periods  = var.disk_queue_depth_too_high-datapoint
@@ -96,7 +96,7 @@ resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_too_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "freeable_memory_too_low" {
-  count               = var.freeable_memory_too_low-alarm == "true" ? 1 : 0
+  count               = var.freeable_memory_too_low-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-freeable-memory-too-low"
   comparison_operator = var.freeable_memory_too_low-comparison_operator
   evaluation_periods  = var.freeable_memory_too_low-datapoint
@@ -116,7 +116,7 @@ resource "aws_cloudwatch_metric_alarm" "freeable_memory_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "free_storage_space_too_low" {
-  count               = var.free_storage_space_too_low-alarm == "true" ? 1 : 0
+  count               = var.free_storage_space_too_low-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-free-storage-space-threshold"
   comparison_operator = var.free_storage_space_too_low-comparison_operator
   evaluation_periods  = var.free_storage_space_too_low-datapoint
@@ -136,7 +136,7 @@ resource "aws_cloudwatch_metric_alarm" "free_storage_space_too_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "swap_usage_too_high" {
-  count               = var.swap_usage_too_high-alarm == "true" ? 1 : 0
+  count               = var.swap_usage_too_high-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-swap-usage-too-high"
   comparison_operator = var.swap_usage_too_high-comparison_operator
   evaluation_periods  = var.swap_usage_too_high-datapoint
@@ -156,7 +156,7 @@ resource "aws_cloudwatch_metric_alarm" "swap_usage_too_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_connections_too_high" {
-  count               = var.db_connections_too_high-alarm == "true" ? 1 : 0
+  count               = var.db_connections_too_high-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-db-connections-too-high"
   comparison_operator = var.db_connections_too_high-comparison_operator
   evaluation_periods  = var.db_connections_too_high-datapoint
@@ -166,6 +166,26 @@ resource "aws_cloudwatch_metric_alarm" "db_connections_too_high" {
   statistic           = "Average"
   threshold           = local.thresholds["DBConnectionsThreshold"]
   alarm_description   = "Average database connections over last ${var.db_connections_too_high-period} minutes too high, performance may suffer. (${var.db_connections_too_high-priority})"
+  alarm_actions       = var.sns_topic_arn
+  ok_actions          = var.sns_topic_arn
+  tags                = var.tags
+
+  dimensions = {
+    DBInstanceIdentifier = var.db_instance_id
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "replica_lag_too_high" {
+  count               = var.replica_lag_too_high-alarm ? 1 : 0
+  alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-replica-lag-too-high"
+  comparison_operator = var.replica_lag_too_high-comparison_operator
+  evaluation_periods  = var.replica_lag_too_high-datapoint
+  metric_name         = "ReplicaLag"
+  namespace           = "AWS/RDS"
+  period              = var.replica_lag_too_high-period
+  statistic           = "Maximum"
+  threshold           = local.thresholds["ReplicaLagThreshold"]
+  alarm_description   = "RDS replication lag over ${var.replica_lag_too_high-period} minutes too high. (${var.replica_lag_too_high-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
