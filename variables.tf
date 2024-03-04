@@ -67,7 +67,7 @@ variable "db_connections_threshold" {
 variable "replica_lag_threshold" {
   description = "The value against which the ReplicaLag metric is compared, in seconds."
   type        = string
-  default     = 1200
+  default     = 10
 }
 
 variable "burst_balance_too_low-alarm" {
