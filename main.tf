@@ -189,6 +189,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_lag_too_high" {
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
+  treat_missing_data  = "breaching"
 
   dimensions = {
     DBInstanceIdentifier = var.db_instance_id
