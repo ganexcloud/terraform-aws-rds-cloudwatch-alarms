@@ -70,6 +70,12 @@ variable "replica_lag_threshold" {
   default     = 10
 }
 
+variable "oldest_replication_slot_threshold" {
+  description = "The value against which the OldestReplicationSlotLag metric is compared, in seconds."
+  type        = string
+  default     = 1073741824
+}
+
 variable "burst_balance_too_low-alarm" {
   description = "Enable Alarm to metric: burst_balance_too_low "
   default     = true
@@ -308,6 +314,32 @@ variable "replica_lag_too_high-period" {
 variable "replica_lag_too_high-priority" {
   description = "Priority of alarm"
   default     = "P2"
+  type        = string
+}
+
+variable "oldest_replication_slot_lag_too_high-alarm" {
+  description = "Enable Alarm to metric: oldest_replication_slot_lag_too_high"
+  default     = "false"
+}
+
+variable "oldest_replication_slot_lag_too_high-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "GreaterThanThreshold"
+}
+
+variable "oldest_replication_slot_lag_too_high-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "oldest_replication_slot_lag_too_high-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "60"
+}
+
+variable "oldest_replication_slot_lag_too_high-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
   type        = string
 }
 

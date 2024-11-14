@@ -3,15 +3,16 @@ data "aws_iam_account_alias" "current" {}
 locals {
   alarm_name_prefix = title(var.alarm_name_prefix == "" ? data.aws_iam_account_alias.current.account_alias : var.alarm_name_prefix)
   thresholds = {
-    BurstBalanceThreshold     = min(max(var.burst_balance_threshold, 0), 100)
-    CPUUtilizationThreshold   = min(max(var.cpu_utilization_threshold, 0), 100)
-    CPUCreditBalanceThreshold = max(var.cpu_credit_balance_threshold, 0)
-    DiskQueueDepthThreshold   = max(var.disk_queue_depth_threshold, 0)
-    FreeableMemoryThreshold   = max(var.freeable_memory_threshold, 0)
-    FreeStorageSpaceThreshold = max(var.free_storage_space_threshold, 0)
-    SwapUsageThreshold        = max(var.swap_usage_threshold, 0)
-    DBConnectionsThreshold    = max(var.db_connections_threshold, 0)
-    ReplicaLagThreshold       = max(var.replica_lag_threshold, 0)
+    BurstBalanceThreshold             = min(max(var.burst_balance_threshold, 0), 100)
+    CPUUtilizationThreshold           = min(max(var.cpu_utilization_threshold, 0), 100)
+    CPUCreditBalanceThreshold         = max(var.cpu_credit_balance_threshold, 0)
+    DiskQueueDepthThreshold           = max(var.disk_queue_depth_threshold, 0)
+    FreeableMemoryThreshold           = max(var.freeable_memory_threshold, 0)
+    FreeStorageSpaceThreshold         = max(var.free_storage_space_threshold, 0)
+    SwapUsageThreshold                = max(var.swap_usage_threshold, 0)
+    DBConnectionsThreshold            = max(var.db_connections_threshold, 0)
+    ReplicaLagThreshold               = max(var.replica_lag_threshold, 0)
+    OldestReplicationSlotLagThreshold = max(var.oldest_replication_slot_threshold, 0)
   }
 }
 
@@ -185,7 +186,28 @@ resource "aws_cloudwatch_metric_alarm" "replica_lag_too_high" {
   period              = var.replica_lag_too_high-period
   statistic           = "Maximum"
   threshold           = local.thresholds["ReplicaLagThreshold"]
-  alarm_description   = "RDS replication lag over ${var.replica_lag_too_high-period} minutes too high. (${var.replica_lag_too_high-priority})"
+  alarm_description   = "RDS replication lag over last ${var.replica_lag_too_high-period} seconds too high. (${var.replica_lag_too_high-priority})"
+  alarm_actions       = var.sns_topic_arn
+  ok_actions          = var.sns_topic_arn
+  tags                = var.tags
+  treat_missing_data  = "breaching"
+
+  dimensions = {
+    DBInstanceIdentifier = var.db_instance_id
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "oldest_replication_slot_lag_too_high" {
+  count               = var.oldest_replication_slot_lag_too_high-alarm ? 1 : 0
+  alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-oldest-replication-slot-lag-too-high"
+  comparison_operator = var.oldest_replication_slot_lag_too_high-comparison_operator
+  evaluation_periods  = var.oldest_replication_slot_lag_too_high-datapoint
+  metric_name         = "OldestReplicationSlotLag"
+  namespace           = "AWS/RDS"
+  period              = var.oldest_replication_slot_lag_too_high-period
+  statistic           = "Maximum"
+  threshold           = local.thresholds["OldestReplicationSlotLagThreshold"]
+  alarm_description   = "RDS OldestReplicationSlotLag lag over last ${var.oldest_replication_slot_lag_too_high-period} seconds too high. (${var.oldest_replication_slot_lag_too_high-priority})"
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
