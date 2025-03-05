@@ -13,6 +13,8 @@ locals {
     DBConnectionsThreshold            = max(var.db_connections_threshold, 0)
     ReplicaLagThreshold               = max(var.replica_lag_threshold, 0)
     OldestReplicationSlotLagThreshold = max(var.oldest_replication_slot_threshold, 0)
+    EBSByteBalanceThreshold           = min(max(var.ebs_byte_balance_threshold, 0), 100)
+    EBSIOBalanceThreshold             = min(max(var.ebs_io_balance_threshold, 0), 100)
   }
 }
 
@@ -217,3 +219,44 @@ resource "aws_cloudwatch_metric_alarm" "oldest_replication_slot_lag_too_high" {
     DBInstanceIdentifier = var.db_instance_id
   }
 }
+
+resource "aws_cloudwatch_metric_alarm" "ebs_byte_balance_too_low" {
+  count               = var.ebs_byte_balance_too_low-alarm ? 1 : 0
+  alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-ebs-byte-balance-too-low"
+  comparison_operator = var.ebs_byte_balance_too_low-comparison_operator
+  evaluation_periods  = var.ebs_byte_balance_too_low-datapoint
+  metric_name         = "EBSByteBalance%"
+  namespace           = "AWS/RDS"
+  period              = var.ebs_byte_balance_too_low-period
+  statistic           = "Average"
+  threshold           = local.thresholds["EBSByteBalanceThreshold"]
+  alarm_description   = "Average database storage EBSByteBalance over last ${var.ebs_byte_balance_too_low-period} minutes too low, expect a significant performance drop soon. (${var.ebs_byte_balance_too_low-priority})"
+  alarm_actions       = var.sns_topic_arn
+  ok_actions          = var.sns_topic_arn
+  tags                = var.tags
+
+  dimensions = {
+    DBInstanceIdentifier = var.db_instance_id
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "ebs_io_balance_too_low" {
+  count               = var.ebs_io_balance_too_low-alarm ? 1 : 0
+  alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-ebs-io-balance-too-low"
+  comparison_operator = var.ebs_io_balance_too_low-comparison_operator
+  evaluation_periods  = var.ebs_io_balance_too_low-datapoint
+  metric_name         = "EBSIOBalance%"
+  namespace           = "AWS/RDS"
+  period              = var.ebs_io_balance_too_low-period
+  statistic           = "Average"
+  threshold           = local.thresholds["EBSIOBalanceThreshold"]
+  alarm_description   = "Average database storage EBSIOBalance over last ${var.ebs_io_balance_too_low-period} minutes too low, expect a significant performance drop soon. (${var.ebs_io_balance_too_low-priority})"
+  alarm_actions       = var.sns_topic_arn
+  ok_actions          = var.sns_topic_arn
+  tags                = var.tags
+
+  dimensions = {
+    DBInstanceIdentifier = var.db_instance_id
+  }
+}
+

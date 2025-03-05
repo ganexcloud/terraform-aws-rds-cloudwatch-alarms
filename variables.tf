@@ -22,6 +22,18 @@ variable "burst_balance_threshold" {
   default     = 20
 }
 
+variable "ebs_byte_balance_threshold" {
+  description = "The minimum percent of General Purpose SSD (gp2) burst-bucket I/O credits available."
+  type        = string
+  default     = 30
+}
+
+variable "ebs_io_balance_threshold" {
+  description = "The minimum percent of General Purpose SSD (gp2) burst-bucket I/O credits available."
+  type        = string
+  default     = 30
+}
+
 variable "cpu_utilization_threshold" {
   description = "The maximum percentage of CPU utilization."
   type        = string
@@ -98,6 +110,60 @@ variable "burst_balance_too_low-period" {
 }
 
 variable "burst_balance_too_low-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
+  type        = string
+}
+
+variable "ebs_byte_balance_too_low-alarm" {
+  description = "Enable Alarm to metric: ebs_byte_balance_too_low "
+  default     = true
+  type        = bool
+}
+
+variable "ebs_byte_balance_too_low-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "LessThanThreshold"
+}
+
+variable "ebs_byte_balance_too_low-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "ebs_byte_balance_too_low-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
+}
+
+variable "ebs_byte_balance_too_low-priority" {
+  description = "Priority of alarm"
+  default     = "P3"
+  type        = string
+}
+
+variable "ebs_io_balance_too_low-alarm" {
+  description = "Enable Alarm to metric: ebs_io_balance_too_low "
+  default     = true
+  type        = bool
+}
+
+variable "ebs_io_balance_too_low-comparison_operator" {
+  description = "Comparison_operator to alarm"
+  default     = "LessThanThreshold"
+}
+
+variable "ebs_io_balance_too_low-datapoint" {
+  description = "Datapoint check to alarm"
+  default     = "1"
+}
+
+variable "ebs_io_balance_too_low-period" {
+  description = "Period check to alarm (in seconds)"
+  default     = "600"
+}
+
+variable "ebs_io_balance_too_low-priority" {
   description = "Priority of alarm"
   default     = "P3"
   type        = string
