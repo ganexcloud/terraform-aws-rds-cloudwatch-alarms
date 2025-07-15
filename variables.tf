@@ -369,7 +369,7 @@ variable "replica_lag_too_high-comparison_operator" {
 
 variable "replica_lag_too_high-datapoint" {
   description = "Datapoint check for replica lag alarm"
-  default     = "1"
+  default     = "3"
 }
 
 variable "replica_lag_too_high-period" {
