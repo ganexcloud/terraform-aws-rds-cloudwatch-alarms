@@ -42,9 +42,9 @@ This module sets up the following CloudWatch alarms for your RDS instance:
 | cpu_utilization_threshold         | The maximum percentage of CPU utilization                                                                |    number    |     80     |    no    |
 | cpu_credit_balance_threshold      | The minimum number of CPU credits (T2/T3 instances only) available                                       |    number    |     20     |    no    |
 | disk_queue_depth_threshold        | The maximum number of outstanding IOs (read/write requests) waiting to access the disk                   |    number    |     64     |    no    |
-| freeable_memory_threshold         | The minimum amount of available random access memory in bytes                                            |    number    | 160000000  |    no    |
+| freeable_memory_threshold         | The minimum amount of available random access memory in bytes                                            |    number    | 200000000  |    no    |
 | free_storage_space_threshold      | The minimum amount of available storage space in bytes                                                   |    number    | 2000000000 |    no    |
-| swap_usage_threshold              | The maximum amount of swap space used on the DB instance in bytes                                        |    number    | 512000000  |    no    |
+| swap_usage_threshold              | The maximum amount of swap space used on the DB instance in bytes                                        |    number    | 1200000000 |    no    |
 | db_connections_threshold          | The maximum number of database connections                                                               |    number    |    200     |    no    |
 | replica_lag_threshold             | The maximum replication lag in seconds                                                                   |    number    |     10     |    no    |
 | oldest_replication_slot_threshold | The maximum lag of the oldest replication slot in bytes                                                  |    number    | 1073741824 |    no    |

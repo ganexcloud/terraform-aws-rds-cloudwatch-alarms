@@ -55,7 +55,7 @@ variable "disk_queue_depth_threshold" {
 variable "freeable_memory_threshold" {
   description = "The minimum amount of available random access memory in Byte."
   type        = string
-  default     = 160000000 # 160 Megabyte in Byte
+  default     = 200000000 # 200 Megabyte in Byte
 }
 
 variable "free_storage_space_threshold" {
@@ -67,7 +67,7 @@ variable "free_storage_space_threshold" {
 variable "swap_usage_threshold" {
   description = "The maximum amount of swap space used on the DB instance in Byte."
   type        = string
-  default     = 512000000 # 256 Megabyte in Byte
+  default     = 1200000000 # 1.2 Gigabyte in Byte
 }
 
 variable "db_connections_threshold" {
@@ -263,17 +263,17 @@ variable "freeable_memory_too_low-comparison_operator" {
 
 variable "freeable_memory_too_low-datapoint" {
   description = "Datapoint check for freeable memory alarm"
-  default     = "1"
+  default     = "2"
 }
 
 variable "freeable_memory_too_low-period" {
   description = "Period check for freeable memory alarm (in seconds)"
-  default     = "600"
+  default     = "300"
 }
 
 variable "freeable_memory_too_low-priority" {
   description = "Priority of freeable memory alarm"
-  default     = "P4"
+  default     = "P3"
   type        = string
 }
 
@@ -317,17 +317,17 @@ variable "swap_usage_too_high-comparison_operator" {
 
 variable "swap_usage_too_high-datapoint" {
   description = "Datapoint check for swap usage alarm"
-  default     = "1"
+  default     = "2"
 }
 
 variable "swap_usage_too_high-period" {
   description = "Period check for swap usage alarm (in seconds)"
-  default     = "600"
+  default     = "300"
 }
 
 variable "swap_usage_too_high-priority" {
   description = "Priority of swap usage alarm"
-  default     = "P4"
+  default     = "P3"
   type        = string
 }
 
