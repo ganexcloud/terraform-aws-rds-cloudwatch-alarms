@@ -67,7 +67,7 @@ variable "free_storage_space_threshold" {
 variable "swap_usage_threshold" {
   description = "The maximum amount of swap space used on the DB instance in Byte."
   type        = string
-  default     = 1200000000 # 1.2 Gigabyte in Byte
+  default     = 512000000 # 512 Megabyte in Byte
 }
 
 variable "db_connections_threshold" {
