@@ -1,23 +1,3 @@
-data "aws_iam_account_alias" "current" {}
-
-locals {
-  alarm_name_prefix = title(var.alarm_name_prefix == "" ? data.aws_iam_account_alias.current.account_alias : var.alarm_name_prefix)
-  thresholds = {
-    BurstBalanceThreshold             = min(max(var.burst_balance_threshold, 0), 100)
-    CPUUtilizationThreshold           = min(max(var.cpu_utilization_threshold, 0), 100)
-    CPUCreditBalanceThreshold         = max(var.cpu_credit_balance_threshold, 0)
-    DiskQueueDepthThreshold           = max(var.disk_queue_depth_threshold, 0)
-    FreeableMemoryThreshold           = max(var.freeable_memory_threshold, 0)
-    FreeStorageSpaceThreshold         = max(var.free_storage_space_threshold, 0)
-    SwapUsageThreshold                = max(var.swap_usage_threshold, 0)
-    DBConnectionsThreshold            = max(var.db_connections_threshold, 0)
-    ReplicaLagThreshold               = max(var.replica_lag_threshold, 0)
-    OldestReplicationSlotLagThreshold = max(var.oldest_replication_slot_threshold, 0)
-    EBSByteBalanceThreshold           = min(max(var.ebs_byte_balance_threshold, 0), 100)
-    EBSIOBalanceThreshold             = min(max(var.ebs_io_balance_threshold, 0), 100)
-  }
-}
-
 resource "aws_cloudwatch_metric_alarm" "burst_balance_too_low" {
   count               = var.burst_balance_too_low-alarm ? 1 : 0
   alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-burst-balance-too-low"
@@ -72,6 +52,27 @@ resource "aws_cloudwatch_metric_alarm" "cpu_credit_balance_too_low" {
   alarm_actions       = var.sns_topic_arn
   ok_actions          = var.sns_topic_arn
   tags                = var.tags
+
+  dimensions = {
+    DBInstanceIdentifier = var.db_instance_id
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "db_load_too_high" {
+  count               = var.db_load_too_high-alarm ? 1 : 0
+  alarm_name          = "[${title(local.alarm_name_prefix)}] rds-${var.db_instance_id}-db-load-too-high"
+  comparison_operator = var.db_load_too_high-comparison_operator
+  evaluation_periods  = var.db_load_too_high-datapoint
+  metric_name         = "DBLoad"
+  namespace           = "AWS/RDS"
+  period              = var.db_load_too_high-period
+  statistic           = "Average"
+  threshold           = local.thresholds["DBLoadThreshold"]
+  alarm_description   = "Average RDS instance DB load is too high over the last ${var.db_load_too_high-period} seconds. The threshold is resolved from db_load_threshold when explicitly set, otherwise from db_instance_class, with a conservative fallback when the class is unavailable. (${var.db_load_too_high-priority})"
+  alarm_actions       = var.sns_topic_arn
+  ok_actions          = var.sns_topic_arn
+  tags                = var.tags
+  treat_missing_data  = "notBreaching"
 
   dimensions = {
     DBInstanceIdentifier = var.db_instance_id
