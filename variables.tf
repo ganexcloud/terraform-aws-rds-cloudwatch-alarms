@@ -16,6 +16,12 @@ variable "db_instance_id" {
   type        = string
 }
 
+variable "db_instance_class" {
+  description = "Optional RDS instance class used to auto-resolve the DBLoad threshold when db_load_threshold is not explicitly set."
+  type        = string
+  default     = ""
+}
+
 variable "burst_balance_threshold" {
   description = "The minimum percent of General Purpose SSD (gp2) burst-bucket I/O credits available."
   type        = string
@@ -38,6 +44,12 @@ variable "cpu_utilization_threshold" {
   description = "The maximum percentage of CPU utilization."
   type        = string
   default     = 80
+}
+
+variable "db_load_threshold" {
+  description = "Explicit override for the maximum average active sessions (DBLoad). Set to 0 to auto-resolve from db_instance_class."
+  type        = string
+  default     = 0
 }
 
 variable "cpu_credit_balance_threshold" {
@@ -219,6 +231,33 @@ variable "cpu_credit_balance_too_low-period" {
 
 variable "cpu_credit_balance_too_low-priority" {
   description = "Priority of CPU credit balance alarm"
+  default     = "P3"
+  type        = string
+}
+
+variable "db_load_too_high-alarm" {
+  description = "Enable Alarm for DB load being too high"
+  default     = false
+  type        = bool
+}
+
+variable "db_load_too_high-comparison_operator" {
+  description = "Comparison operator for DB load alarm"
+  default     = "GreaterThanThreshold"
+}
+
+variable "db_load_too_high-datapoint" {
+  description = "Datapoint check for DB load alarm"
+  default     = "5"
+}
+
+variable "db_load_too_high-period" {
+  description = "Period check for DB load alarm (in seconds)"
+  default     = "60"
+}
+
+variable "db_load_too_high-priority" {
+  description = "Priority of DB load alarm"
   default     = "P3"
   type        = string
 }
