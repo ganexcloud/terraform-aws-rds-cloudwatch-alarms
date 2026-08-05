@@ -15,6 +15,7 @@ locals {
     "24xlarge" = 96
     "32xlarge" = 128
     "48xlarge" = 192
+    "96xlarge" = 384
   }
   resolved_db_load_threshold = max(var.db_load_threshold, 0) > 0 ? max(var.db_load_threshold, 0) : lookup(local.db_load_threshold_by_instance_size, local.db_instance_size, 4)
   thresholds = {
