@@ -108,16 +108,19 @@ variable "burst_balance_too_low-alarm" {
 
 variable "burst_balance_too_low-comparison_operator" {
   description = "Comparison operator for burst balance alarm"
+  type        = string
   default     = "LessThanThreshold"
 }
 
 variable "burst_balance_too_low-datapoint" {
   description = "Datapoint check for burst balance alarm"
+  type        = string
   default     = "1"
 }
 
 variable "burst_balance_too_low-period" {
   description = "Period check for burst balance alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -135,16 +138,19 @@ variable "ebs_byte_balance_too_low-alarm" {
 
 variable "ebs_byte_balance_too_low-comparison_operator" {
   description = "Comparison operator for EBS byte balance alarm"
+  type        = string
   default     = "LessThanThreshold"
 }
 
 variable "ebs_byte_balance_too_low-datapoint" {
   description = "Datapoint check for EBS byte balance alarm"
+  type        = string
   default     = "1"
 }
 
 variable "ebs_byte_balance_too_low-period" {
   description = "Period check for EBS byte balance alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -162,16 +168,19 @@ variable "ebs_io_balance_too_low-alarm" {
 
 variable "ebs_io_balance_too_low-comparison_operator" {
   description = "Comparison operator for EBS I/O balance alarm"
+  type        = string
   default     = "LessThanThreshold"
 }
 
 variable "ebs_io_balance_too_low-datapoint" {
   description = "Datapoint check for EBS I/O balance alarm"
+  type        = string
   default     = "1"
 }
 
 variable "ebs_io_balance_too_low-period" {
   description = "Period check for EBS I/O balance alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -189,16 +198,19 @@ variable "cpu_utilization_too_high-alarm" {
 
 variable "cpu_utilization_too_high-comparison_operator" {
   description = "Comparison operator for CPU utilization alarm"
+  type        = string
   default     = "GreaterThanThreshold"
 }
 
 variable "cpu_utilization_too_high-datapoint" {
   description = "Datapoint check for CPU utilization alarm"
+  type        = string
   default     = "1"
 }
 
 variable "cpu_utilization_too_high-period" {
   description = "Period check for CPU utilization alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -216,16 +228,19 @@ variable "cpu_credit_balance_too_low-alarm" {
 
 variable "cpu_credit_balance_too_low-comparison_operator" {
   description = "Comparison operator for CPU credit balance alarm"
+  type        = string
   default     = "LessThanThreshold"
 }
 
 variable "cpu_credit_balance_too_low-datapoint" {
   description = "Datapoint check for CPU credit balance alarm"
+  type        = string
   default     = "1"
 }
 
 variable "cpu_credit_balance_too_low-period" {
   description = "Period check for CPU credit balance alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -243,16 +258,19 @@ variable "db_load_too_high-alarm" {
 
 variable "db_load_too_high-comparison_operator" {
   description = "Comparison operator for DB load alarm"
+  type        = string
   default     = "GreaterThanThreshold"
 }
 
 variable "db_load_too_high-datapoint" {
   description = "Datapoint check for DB load alarm"
+  type        = string
   default     = "5"
 }
 
 variable "db_load_too_high-period" {
   description = "Period check for DB load alarm (in seconds)"
+  type        = string
   default     = "60"
 }
 
@@ -270,16 +288,19 @@ variable "disk_queue_depth_too_high-alarm" {
 
 variable "disk_queue_depth_too_high-comparison_operator" {
   description = "Comparison operator for disk queue depth alarm"
+  type        = string
   default     = "GreaterThanThreshold"
 }
 
 variable "disk_queue_depth_too_high-datapoint" {
   description = "Datapoint check for disk queue depth alarm"
+  type        = string
   default     = "1"
 }
 
 variable "disk_queue_depth_too_high-period" {
   description = "Period check for disk queue depth alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -297,16 +318,19 @@ variable "freeable_memory_too_low-alarm" {
 
 variable "freeable_memory_too_low-comparison_operator" {
   description = "Comparison operator for freeable memory alarm"
+  type        = string
   default     = "LessThanThreshold"
 }
 
 variable "freeable_memory_too_low-datapoint" {
   description = "Datapoint check for freeable memory alarm"
+  type        = string
   default     = "2"
 }
 
 variable "freeable_memory_too_low-period" {
   description = "Period check for freeable memory alarm (in seconds)"
+  type        = string
   default     = "300"
 }
 
@@ -324,16 +348,19 @@ variable "free_storage_space_too_low-alarm" {
 
 variable "free_storage_space_too_low-comparison_operator" {
   description = "Comparison operator for free storage space alarm"
+  type        = string
   default     = "LessThanThreshold"
 }
 
 variable "free_storage_space_too_low-datapoint" {
   description = "Datapoint check for free storage space alarm"
+  type        = string
   default     = "1"
 }
 
 variable "free_storage_space_too_low-period" {
   description = "Period check for free storage space alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -351,16 +378,19 @@ variable "swap_usage_too_high-alarm" {
 
 variable "swap_usage_too_high-comparison_operator" {
   description = "Comparison operator for swap usage alarm"
+  type        = string
   default     = "GreaterThanThreshold"
 }
 
 variable "swap_usage_too_high-datapoint" {
   description = "Datapoint check for swap usage alarm"
+  type        = string
   default     = "2"
 }
 
 variable "swap_usage_too_high-period" {
   description = "Period check for swap usage alarm (in seconds)"
+  type        = string
   default     = "300"
 }
 
@@ -372,21 +402,25 @@ variable "swap_usage_too_high-priority" {
 
 variable "db_connections_too_high-alarm" {
   description = "Enable Alarm for database connections being too high"
+  type        = string
   default     = "false"
 }
 
 variable "db_connections_too_high-comparison_operator" {
   description = "Comparison operator for database connections alarm"
+  type        = string
   default     = "GreaterThanThreshold"
 }
 
 variable "db_connections_too_high-datapoint" {
   description = "Datapoint check for database connections alarm"
+  type        = string
   default     = "1"
 }
 
 variable "db_connections_too_high-period" {
   description = "Period check for database connections alarm (in seconds)"
+  type        = string
   default     = "600"
 }
 
@@ -398,21 +432,25 @@ variable "db_connections_too_high-priority" {
 
 variable "replica_lag_too_high-alarm" {
   description = "Enable Alarm for replica lag being too high"
+  type        = string
   default     = "false"
 }
 
 variable "replica_lag_too_high-comparison_operator" {
   description = "Comparison operator for replica lag alarm"
+  type        = string
   default     = "GreaterThanThreshold"
 }
 
 variable "replica_lag_too_high-datapoint" {
   description = "Datapoint check for replica lag alarm"
+  type        = string
   default     = "3"
 }
 
 variable "replica_lag_too_high-period" {
   description = "Period check for replica lag alarm (in seconds)"
+  type        = string
   default     = "60"
 }
 
@@ -424,21 +462,25 @@ variable "replica_lag_too_high-priority" {
 
 variable "oldest_replication_slot_lag_too_high-alarm" {
   description = "Enable Alarm for oldest replication slot lag being too high"
+  type        = string
   default     = "false"
 }
 
 variable "oldest_replication_slot_lag_too_high-comparison_operator" {
   description = "Comparison operator for oldest replication slot lag alarm"
+  type        = string
   default     = "GreaterThanThreshold"
 }
 
 variable "oldest_replication_slot_lag_too_high-datapoint" {
   description = "Datapoint check for oldest replication slot lag alarm"
+  type        = string
   default     = "1"
 }
 
 variable "oldest_replication_slot_lag_too_high-period" {
   description = "Period check for oldest replication slot lag alarm (in seconds)"
+  type        = string
   default     = "60"
 }
 
